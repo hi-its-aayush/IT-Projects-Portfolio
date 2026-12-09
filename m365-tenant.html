@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="portfolio-style.css">
 </head>
-<body>
+<body data-os-module=\"PROJECTS\">
 <header class="topbar">
   <div class="topbar-brand">
     <span class="prompt">$</span>
@@ -225,5 +225,6 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.step-header').forEach(h => h.addEventListener('click', function() { this.closest('.step-item').classList.toggle('open'); }));
 });
 </script>
+<script defer src="os-shell.js"></script>
 </body>
 </html>
