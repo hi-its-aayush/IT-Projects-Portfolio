@@ -1,50 +1,42 @@
-# IT Projects Portfolio — Aayush Acharya
+# IT Projects Portfolio (`projects.aayush.com.au`)
 
-Author: Aayush Acharya | Role: Level 1/2 IT Support | Location: Sydney, NSW
+[![Live Site](https://img.shields.io/badge/Live_Site-projects.aayush.com.au-22C55E?style=for-the-badge)](https://projects.aayush.com.au)
+[![Part of](https://img.shields.io/badge/Ecosystem-AAYUSH__ACHARYA__OS-adc6ff?style=for-the-badge)](https://aayush.com.au)
 
----
-
-## Live Portfolio
-
-View the interactive project portfolio here:
-https://hi-its-aayush.github.io/IT-Projects-Portfolio/
-
-Each project includes a recruiter-friendly summary, full technical step-by-step breakdown, skills demonstrated, and a verification section showing what can be independently checked.
+Hands-on enterprise IT infrastructure lab builds and documentation — Microsoft 365, Entra ID, Intune MDM, Cisco multi-VLAN 802.1Q topology, Virtual Active Directory + Site-to-Site VPN, and multi-domain DNS architecture.
 
 ---
 
-## Projects
+## Featured Labs
 
-### Project 01 — Enterprise M365 E5 Tenant & Zero Trust Infrastructure
-Built a production-grade Microsoft 365 E5 environment with Entra ID, Intune MDM, Windows Autopilot, Zero Trust Conditional Access, and phishing-resistant MFA. Virtualised Windows Server 2022 with Hyper-V for hybrid infrastructure simulation.
-
-Skills: Entra ID, Intune, Autopilot, Conditional Access, Zero Trust, MFA, Windows Server 2022, GPO, Hyper-V
-
-### Project 02 — Multi-VLAN Network Design
-Designed and validated a multi-VLAN enterprise network topology in Cisco Packet Tracer covering inter-VLAN routing via Layer 3 switching, 802.1Q trunking, per-VLAN DHCP, and guest network isolation with ACLs.
-
-Skills: VLANs, Inter-VLAN Routing, L3 Switching, 802.1Q, DHCP, ACLs, Cisco IOS
-
-### Project 03 — Virtual Active Directory & Site-to-Site VPN on Azure
-Deployed virtual Active Directory on Azure (Windows Server 2022 VMs), configured domain controllers, OUs, and GPOs, then built a site-to-site VPN with Azure VPN Gateway integrated with Microsoft Entra ID for hybrid identity.
-
-Skills: Azure, Windows Server 2022, Active Directory, GPO, Azure VPN Gateway, Entra Connect, Hybrid Identity
-
-### Project 04 — Portfolio Website & DNS Infrastructure (Live)
-Built and deployed a portfolio site on GitHub Pages, configured DNS across three live domains with A records, CNAMEs, and HTTPS. All domains are live and DNS records are publicly verifiable now.
-
-Skills: DNS, A Records, CNAMEs, GitHub Pages, HTTPS, SSL, Domain Management
-
-Live site: https://aayushacharya.com.au
-DNS check: https://mxtoolbox.com/SuperTool.aspx?action=a%3aaayushacharya.com.au
+| Lab | Scope | Page |
+|---|---|---|
+| Microsoft 365 Modern Workplace | Entra ID, Intune MDM, Conditional Access, PowerShell | `m365-tenant.html` |
+| Multi-VLAN Network Design | Inter-VLAN L3 routing, 802.1Q trunking, Packet Tracer | `vlan-design.html` |
+| Virtual AD & Site-to-Site VPN | Azure VM domain controllers, OUs, GPOs, hybrid VPN | `virtual-ad-vpn.html` |
+| Multi-Domain DNS Infrastructure | Live A, CNAME, MX, and HTTPS routing across subdomains | `dns-portfolio.html` |
 
 ---
 
-## Connect
-- Portfolio: https://aayushacharya.com.au
-- LinkedIn: https://linkedin.com/in/aayushacharya
-- Email: aayush@aayush.com.au
-- Certifications: https://aayushacharya.com.au/assets/pdfs/certifications.pdf
+## Repository Structure
+
+```text
+IT-Projects-Portfolio/
+├── index.html              # Portfolio hub & project cards
+├── m365-tenant.html        # M365 & Intune lab write-up
+├── vlan-design.html        # Multi-VLAN topology write-up
+├── virtual-ad-vpn.html     # Hybrid AD & VPN write-up
+├── dns-portfolio.html      # Multi-domain DNS write-up
+├── css/
+│   └── style.css           # AAYUSH_ACHARYA_OS dark terminal theme
+├── js/
+│   └── os-shell.js         # Shared OS topbar & Cmd+K command palette
+├── favicon.png             # Browser tab icon
+└── CNAME                   # Custom domain → projects.aayush.com.au
+```
 
 ---
-Last Updated: April 2026
+
+## Contact
+
+**aayush.acharya@outlook.com.au** · [aayush.com.au](https://aayush.com.au)
