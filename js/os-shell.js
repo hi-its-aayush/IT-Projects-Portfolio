@@ -64,10 +64,10 @@
     },
     {
       group: 'Quick Actions',
-      title: 'Copy Phone (0448 113 330)',
+      title: 'Copy Phone (0434 201 889)',
       sub: 'Copy Sydney mobile number to clipboard',
       badge: 'COPY',
-      copy: '0448113330',
+      copy: '0434201889',
     },
     {
       group: 'Quick Actions',
