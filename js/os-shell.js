@@ -11,12 +11,12 @@
   const isHub = moduleName === 'HUB';
 
   const NODES = [
-    { id: 'HUB', label: 'Hub', title: 'AAYUSH_ACHARYA_OS', sub: 'Main portfolio & digital hub', url: 'https://aayush.com.au', group: 'OS Nodes' },
-    { id: 'PROJECTS', label: 'Projects', title: 'IT Projects Portfolio', sub: 'M365, Entra ID, VLAN, DNS labs', url: 'https://projects.aayush.com.au', group: 'OS Nodes' },
-    { id: 'KB', label: 'KB', title: 'IT Knowledge Base', sub: '153 L1/L2 troubleshooting articles', url: 'https://kb.aayush.com.au', group: 'OS Nodes' },
-    { id: 'UNI', label: 'Uni', title: 'BCA Study Portal', sub: 'MUJ coursework 2026–2029', url: 'https://uni.aayush.com.au', group: 'OS Nodes' },
-    { id: 'JOB_PREP', label: 'Job-Prep', title: 'IT Interview Prep', sub: 'Technical revision & commands', url: 'https://job-prep.aayush.com.au', group: 'OS Nodes' },
-    { id: 'AWS', label: 'ACWS', title: 'Aayush Cloud and Web Services', sub: 'Sydney local business web studio', url: 'https://acws.com.au', group: 'OS Nodes' },
+    { id: 'HUB', label: 'Hub', title: 'AAYUSH_ACHARYA_OS', sub: 'Personal hub & terminal identity', url: 'https://aayush.com.au', group: 'OS Nodes' },
+    { id: 'PROJECTS', label: 'Projects', title: 'Projects Showcase', sub: 'Products, client builds & labs', url: 'https://projects.aayush.com.au', group: 'OS Nodes' },
+    { id: 'KB', label: 'KB', title: 'IT Troubleshooting Knowledge Base', sub: '153 IT support articles', url: 'https://kb.aayush.com.au', group: 'OS Nodes' },
+    { id: 'UNI', label: 'Uni', title: 'BCA Study Portal', sub: 'Online Manipal BCA (Cloud & Security)', url: 'https://uni.aayush.com.au', group: 'OS Nodes' },
+    { id: 'ACWS', label: 'ACWS', title: 'Aayush Creative Web Studio', sub: 'Sydney web studio', url: 'https://acws.com.au', group: 'OS Nodes' },
+    { id: 'IT', label: 'Aayush IT', title: 'Aayush IT Services', sub: 'Managed IT, M365 & security support', url: 'https://it.acws.com.au', group: 'OS Nodes' },
   ];
 
   const ITEMS = [
@@ -28,46 +28,53 @@
       action: () => window.open(n.url, n.id === moduleName ? '_self' : '_blank', 'noopener'),
     })),
     {
-      group: 'Labs & Credentials',
-      title: 'M365 Modern Workplace Lab',
+      group: 'Enterprise IT Labs',
+      title: 'M365 E5 Tenant & Zero Trust Lab',
       sub: 'Entra ID, Intune MDM, Exchange Online',
       badge: 'LAB',
-      action: () => window.open('https://projects.aayush.com.au/m365-tenant.html', '_blank', 'noopener'),
+      action: () => window.open('https://projects.aayush.com.au/m365-tenant.html', '_self'),
     },
     {
-      group: 'Labs & Credentials',
+      group: 'Enterprise IT Labs',
       title: 'Multi-VLAN 802.1Q Network Design',
-      sub: 'Inter-VLAN routing & L3 switching',
+      sub: 'Inter-VLAN routing & Layer-3 switching',
       badge: 'LAB',
-      action: () => window.open('https://projects.aayush.com.au/vlan-design.html', '_blank', 'noopener'),
+      action: () => window.open('https://projects.aayush.com.au/vlan-design.html', '_self'),
     },
     {
-      group: 'Labs & Credentials',
+      group: 'Enterprise IT Labs',
       title: 'Virtual AD & Site-to-Site VPN',
       sub: 'Azure VMs, GPOs, hybrid identity',
       badge: 'LAB',
-      action: () => window.open('https://projects.aayush.com.au/virtual-ad-vpn.html', '_blank', 'noopener'),
+      action: () => window.open('https://projects.aayush.com.au/virtual-ad-vpn.html', '_self'),
     },
     {
-      group: 'Labs & Credentials',
-      title: 'Certifications & Skills Vault',
-      sub: 'Microsoft & IT credentials on aayush.com.au',
-      badge: 'CERTS',
-      action: () => window.open('https://aayush.com.au/#skills', '_blank', 'noopener'),
+      group: 'Enterprise IT Labs',
+      title: 'Multi-Domain DNS Infrastructure',
+      sub: 'Production DNS, MX, SPF/DKIM & HTTPS',
+      badge: 'LAB',
+      action: () => window.open('https://projects.aayush.com.au/dns-portfolio.html', '_self'),
     },
     {
       group: 'Quick Actions',
-      title: 'Copy Email (aayush.acharya@outlook.com.au)',
-      sub: 'Copy portfolio contact email to clipboard',
+      title: 'Copy Personal Email (aayush.acharya@outlook.com.au)',
+      sub: 'Copy email address to clipboard',
       badge: 'COPY',
       copy: 'aayush.acharya@outlook.com.au',
     },
     {
       group: 'Quick Actions',
-      title: 'Copy Phone (0434 201 889)',
+      title: 'Copy Studio Email (aayush@acws.com.au)',
+      sub: 'Copy ACWS email address to clipboard',
+      badge: 'COPY',
+      copy: 'aayush@acws.com.au',
+    },
+    {
+      group: 'Quick Actions',
+      title: 'Copy Phone (0448 113 330)',
       sub: 'Copy Sydney mobile number to clipboard',
       badge: 'COPY',
-      copy: '0434201889',
+      copy: '0448113330',
     },
     {
       group: 'Quick Actions',
@@ -98,9 +105,9 @@
       font-size: 12px;
     }
     .os-bar-inner {
-      max-width: 1440px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 8px 16px;
+      padding: 8px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -112,6 +119,7 @@
       align-items: center;
       gap: 10px;
       white-space: nowrap;
+      min-width: 0;
     }
     .os-brand-title {
       color: #22C55E;
@@ -234,6 +242,7 @@
       color: #e5e2e1;
       font-family: 'JetBrains Mono', monospace;
       font-size: 14px;
+      min-width: 0;
     }
     .os-pal-input::placeholder {
       color: #8B949E;
@@ -320,27 +329,31 @@
     .os-toast.show {
       display: block;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 820px) {
       .os-nodes { display: none; }
+    }
+    @media (max-width: 600px) {
+      .os-bar-inner { padding: 8px 16px; }
+      .os-status { display: none; }
     }
   `;
   document.head.appendChild(style);
 
-  // Inject Unified OS Topbar on subdomains (Hub uses its existing navbar + ⌘K button)
+  // Inject Unified OS Topbar on subdomains
   if (!isHub) {
     const bar = document.createElement('div');
     bar.className = 'os-bar';
     bar.innerHTML = `
       <div class="os-bar-inner">
         <div class="os-bar-left">
-          <a href="https://aayush.com.au" class="os-brand-title">AAYUSH_ACHARYA_OS // ${moduleName}</a>
+          <a href="https://aayush.com.au" rel="me noopener" class="os-brand-title">AAYUSH_ACHARYA_OS // ${moduleName}</a>
           <span class="os-status"><span class="os-status-dot"></span>ONLINE</span>
         </div>
         <div class="os-nodes" aria-label="OS Ecosystem Nodes">
-          ${NODES.map((n) => `<a href="${n.url}" class="os-node-link${n.id === moduleName ? ' active' : ''}">${n.label}</a>`).join('')}
+          ${NODES.map((n) => `<a href="${n.url}"${n.id !== moduleName ? ' rel="me noopener"' : ''} class="os-node-link${n.id === moduleName ? ' active' : ''}">${n.label}</a>`).join('')}
         </div>
         <button type="button" class="os-cmd-trigger" id="osCmdOpen" aria-label="Open Command Palette">
-          <span>Search / Jump</span>
+          <span>Jump</span>
           <span class="os-kbd">⌘K</span>
         </button>
       </div>
@@ -368,8 +381,8 @@
   backdrop.innerHTML = `
     <div class="os-pal-modal">
       <div class="os-pal-head">
-        <span class="os-pal-prompt">root@aayush:~$</span>
-        <input type="text" class="os-pal-input" id="osPalInput" placeholder="Jump to subdomain, lab, cert, or copy contact..." autocomplete="off" />
+        <span class="os-pal-prompt">aayush@os:~$</span>
+        <input type="text" class="os-pal-input" id="osPalInput" placeholder="Jump to site, lab, or copy contact..." autocomplete="off" />
         <span class="os-pal-esc" id="osPalEsc">ESC</span>
       </div>
       <div class="os-pal-list" id="osPalList"></div>

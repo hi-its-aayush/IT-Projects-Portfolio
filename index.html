@@ -1,642 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aayush Acharya — IT Projects Portfolio</title>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Aayush Acharya | Sydney</title>
+  <meta name="description" content="Production web apps, Sydney client websites, and Microsoft 365, Azure &amp; networking labs built by Aayush Acharya (ACWS &amp; Aayush IT Services)." />
+  <link rel="canonical" href="https://projects.aayush.com.au/" />
 
-  <style>
-    /* ── Override portfolio-style.css with AAYUSH_ACHARYA_OS tokens ── */
-    :root {
-      --bg-main:    #131313;
-      --bg-card:    rgba(25, 25, 25, 0.85);
-      --bg-hover:   #201f1f;
-      --text-main:  #e5e2e1;
-      --text-muted: #8B949E;
-      --accent:     #22C55E;
-      --accent-glow: rgba(34, 197, 94, 0.12);
-      --border:     #30363D;
-      --radius:     2px;
-    }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://projects.aayush.com.au/" />
+  <meta property="og:title" content="Projects — Aayush Acharya | Sydney" />
+  <meta property="og:description" content="Production web apps, Sydney client websites, and Microsoft 365, Azure &amp; networking labs built by Aayush Acharya (ACWS &amp; Aayush IT Services)." />
+  <meta property="og:image" content="https://projects.aayush.com.au/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Projects — Aayush Acharya | Sydney" />
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Projects — Aayush Acharya | Sydney" />
+  <meta name="twitter:description" content="Production web apps, Sydney client websites, and Microsoft 365, Azure &amp; networking labs built by Aayush Acharya." />
+  <meta name="twitter:image" content="https://projects.aayush.com.au/assets/og-image.png" />
 
-    body {
-      background: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'JetBrains Mono', monospace;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      font-size: 15px;
-    }
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 
-    a { color: var(--text-main); text-decoration: none; transition: 0.2s; }
-    a:hover { color: var(--accent); }
-
-    .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* ── NAVBAR ── */
-    .navbar {
-      position: sticky;
-      top: 0;
-      background: rgba(10,10,10,0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      z-index: 1000;
-      padding: 1rem 0;
-    }
-
-    .nav-content {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-    }
-
-    .nav-hub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.75rem;
-      border-radius: 50px;
-      white-space: nowrap;
-      transition: 0.2s;
-    }
-    .nav-hub:hover { border-color: var(--accent); color: var(--accent); }
-
-    .nav-logo { font-weight: 700; font-size: 1.05rem; color: var(--text-main); }
-    .nav-logo:hover { color: var(--text-main); }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      font-size: 1rem;
-      align-items: center;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      padding: 4rem 0 3rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--accent);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .hero-eyebrow::before { content: '// '; opacity: 0.6; }
-
-    .hero-name {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-role {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      line-height: 1.8;
-    }
-
-    .hero-role .sep { margin: 0 0.5rem; opacity: 0.4; }
-
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-link {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 0.45rem 1rem;
-      border-radius: 50px;
-      transition: 0.2s;
-    }
-    .hero-link:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Stats row */
-    .stats {
-      display: flex;
-      gap: 2.5rem;
-      flex-wrap: wrap;
-    }
-
-    .stat-num {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      display: block;
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* ── MAIN CONTENT ── */
-    .main { padding: 3rem 0 5rem; }
-
-    /* Recruiter note */
-    .recruiter-note {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-      line-height: 1.7;
-    }
-    .recruiter-note strong { color: var(--text-main); }
-
-    /* KB highlight */
-    .kb-highlight {
-      background: var(--bg-card);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 1.5rem 1.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 3rem;
-    }
-
-    .kb-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: #27c93f;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-
-    .kb-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-    }
-
-    .kb-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      max-width: 520px;
-      line-height: 1.7;
-    }
-
-    .kb-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.6rem;
-      flex-shrink: 0;
-    }
-
-    .kb-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: #27c93f;
-      background: rgba(39,201,63,0.1);
-      border: 1px solid rgba(39,201,63,0.3);
-      padding: 0.25rem 0.75rem;
-      border-radius: 50px;
-    }
-
-    /* ── SECTION LABEL ── */
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-    .section-label::before { content: '// '; color: var(--accent); }
-
-    /* ── PROJECT CARDS ── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-
-    @media (max-width: 768px) {
-      .projects-grid { grid-template-columns: 1fr; }
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      text-decoration: none;
-      color: var(--text-main);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.08) 0%, transparent 70%);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      background: var(--bg-hover);
-      box-shadow: 0 0 20px rgba(34, 197, 94, 0.12);
-      color: var(--text-main);
-    }
-
-    .project-card:hover::before { opacity: 1; }
-
-    .project-icon { font-size: 1.5rem; margin-bottom: 0.25rem; }
-
-    .project-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--accent);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .project-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .project-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.75;
-      flex: 1;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.5rem;
-    }
-
-    .tag {
-      font-size: 0.8rem;
-      padding: 0.3rem 0.75rem;
-      border-radius: 4px;
-      background: #262626;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-    }
-
-    .tag-accent {
-      background: rgba(59,130,246,0.1);
-      color: var(--accent);
-      border-color: rgba(59,130,246,0.25);
-    }
-
-    .tag-green {
-      background: rgba(39,201,63,0.08);
-      color: #27c93f;
-      border-color: rgba(39,201,63,0.2);
-    }
-
-    .tag-purple {
-      background: rgba(167,139,250,0.08);
-      color: #a78bfa;
-      border-color: rgba(167,139,250,0.2);
-    }
-
-    .tag-amber {
-      background: rgba(251,191,36,0.08);
-      color: #fbbf24;
-      border-color: rgba(251,191,36,0.2);
-    }
-
-    .project-cta {
-      margin-top: 1rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      transition: color 0.2s;
-    }
-    .project-card:hover .project-cta { color: var(--accent); }
-
-    /* ── SKILLS GRID ── */
-    .skills-section { margin-top: 1rem; }
-
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .skill-item {
-      font-size: 0.9rem;
-      padding: 0.4rem 1rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      color: var(--text-muted);
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .skill-item:hover {
-      border-color: var(--accent);
-      color: var(--text-main);
-    }
-
-    /* ── VIEW BUTTON ── */
-    .view-btn {
-      display: inline-block;
-      padding: 0.55rem 1.2rem;
-      background: var(--accent);
-      color: #fff;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-    .view-btn:hover { opacity: 0.85; color: #fff; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      .nav-links .hide-mobile { display: none; }
-      .kb-highlight { flex-direction: column; }
-      .kb-actions { align-items: flex-start; }
-      .stats { gap: 1.5rem; }
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://aayush.com.au/#person",
+    "name": "Aayush Acharya",
+    "alternateName": "Aayush",
+    "url": "https://aayush.com.au/",
+    "image": "https://aayush.com.au/assets/images/aayush-portrait.webp",
+    "jobTitle": "Founder, Aayush Creative Web Studio & Aayush IT Services",
+    "email": "mailto:aayush.acharya@outlook.com.au",
+    "telephone": "+61448113330",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Sydney",
+      "addressRegion": "NSW",
+      "addressCountry": "AU"
+    },
+    "worksFor": [
+      {
+        "@type": "Organization",
+        "name": "Aayush Creative Web Studio",
+        "alternateName": "ACWS",
+        "url": "https://acws.com.au"
+      },
+      {
+        "@type": "Organization",
+        "name": "Aayush IT Services",
+        "url": "https://it.acws.com.au"
+      }
+    ],
+    "founderOf": [
+      {
+        "@type": "Organization",
+        "name": "Aayush Creative Web Studio",
+        "alternateName": "ACWS",
+        "url": "https://acws.com.au"
+      },
+      {
+        "@type": "Organization",
+        "name": "Aayush IT Services",
+        "url": "https://it.acws.com.au"
+      }
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/aayushacharya/",
+      "https://github.com/hi-its-aayush",
+      "https://www.instagram.com/aayushacharyaa/",
+      "https://acws.com.au",
+      "https://it.acws.com.au",
+      "https://projects.aayush.com.au"
+    ]
+  }
+  </script>
 </head>
 <body data-os-module="PROJECTS">
+  <a href="#main-content" class="skip-link">Skip to projects</a>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="nav-content">
-    <div class="nav-left">
-      <a href="https://aayush.com.au" class="nav-hub">← Hub</a>
-      <a href="#" class="nav-logo">Aayush Acharya</a>
+  <!-- Sub-header navigation -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="https://aayush.com.au" rel="me noopener" class="site-brand">
+        <span>AAYUSH_ACHARYA_OS</span>
+        <span class="site-brand-sub">/projects</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#showcase">Showcase</a>
+        <a href="https://aayush.com.au" rel="me noopener" class="nav-ext">aayush.com.au ↗</a>
+        <a href="https://acws.com.au" target="_blank" rel="me noopener" class="nav-ext hide-mobile">ACWS ↗</a>
+        <a href="https://it.acws.com.au" target="_blank" rel="me noopener" class="nav-ext hide-mobile">Aayush IT ↗</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-    <div class="nav-links">
-      <a href="#projects" class="hide-mobile">Projects</a>
-      <a href="#skills" class="hide-mobile">Skills</a>
-      <a href="https://aayush.com.au" target="_blank" rel="noopener" class="hide-mobile">Hub ↗</a>
-      <a href="https://acws.com.au" target="_blank" rel="noopener" class="hide-mobile">ACWS ↗</a>
-      <a href="mailto:aayush.acharya@outlook.com.au">Contact</a>
+  </header>
+
+  <main id="main-content" class="showcase-main">
+    <div class="shell-container">
+
+      <!-- Terminal Hero Window -->
+      <section class="terminal-window" aria-labelledby="hero-heading">
+        <div class="scanline" aria-hidden="true"></div>
+        <div class="terminal-chrome">
+          <div class="chrome-dots" aria-hidden="true">
+            <span class="chrome-dot red"></span>
+            <span class="chrome-dot yellow"></span>
+            <span class="chrome-dot green"></span>
+          </div>
+          <span class="chrome-title">projects.sh — projects.aayush.com.au</span>
+          <span class="chrome-meta">SYDNEY, NSW</span>
+        </div>
+        <div class="terminal-body">
+          <div class="prompt-line" aria-hidden="true">
+            <span class="prompt-user">aayush@projects</span><span class="prompt-sep">:</span><span class="prompt-path">~</span><span class="prompt-cmd"> $ ls -la ./showcase</span>
+          </div>
+          <h1 id="hero-heading" class="hero-title">Projects &amp; Systems</h1>
+          <p class="hero-lead">
+            Production web applications, Sydney client studio builds, and hands-on Microsoft 365, Azure, and networking labs built by Aayush Acharya. Select any project card to inspect what it is, why it was built, and its stack.
+          </p>
+          <div class="hero-actions">
+            <a class="hero-pill" href="https://aayush.com.au" rel="me noopener">
+              <span class="pill-dot" aria-hidden="true"></span>aayush.com.au ↗
+            </a>
+            <a class="hero-pill" href="https://acws.com.au" target="_blank" rel="me noopener">
+              ACWS ↗
+            </a>
+            <a class="hero-pill" href="https://it.acws.com.au" target="_blank" rel="me noopener">
+              Aayush IT Services ↗
+            </a>
+            <a class="hero-pill" href="https://github.com/hi-its-aayush" target="_blank" rel="me noopener">
+              GitHub ↗
+            </a>
+            <a class="hero-pill" href="https://www.linkedin.com/in/aayushacharya/" target="_blank" rel="me noopener">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Showcase Grid Section -->
+      <section id="showcase" aria-label="Project showcase">
+        <div class="section-cmd" aria-hidden="true">
+          <span class="prompt">$</span>
+          <span>filter --category</span>
+        </div>
+
+        <div class="filter-header">
+          <div id="filter-tabs" class="filter-tabs" role="tablist" aria-label="Filter projects by category"></div>
+          <div id="filter-count" class="filter-count" aria-live="polite"></div>
+        </div>
+
+        <div id="projects-grid" class="showcase-grid"></div>
+
+        <noscript>
+          <div class="noscript-list">
+            <strong>JavaScript is disabled. Core public links:</strong>
+            <a href="https://acws.com.au">ACWS — Aayush Creative Web Studio</a>
+            <a href="https://it.acws.com.au">Aayush IT Services</a>
+            <a href="https://kb.aayush.com.au">IT Troubleshooting Knowledge Base (153 articles)</a>
+            <a href="https://uni.aayush.com.au">BCA Study Portal</a>
+            <a href="https://aayush.com.au">AAYUSH_ACHARYA_OS</a>
+            <a href="m365-tenant.html">Lab: M365 E5 Tenant &amp; Zero Trust</a>
+            <a href="vlan-design.html">Lab: Multi-VLAN Network Design</a>
+            <a href="virtual-ad-vpn.html">Lab: Virtual AD &amp; Site-to-Site VPN</a>
+            <a href="dns-portfolio.html">Lab: Multi-Domain DNS Infrastructure</a>
+          </div>
+        </noscript>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Accessible Project Detail Modal (#project/<slug>) -->
+  <div
+    id="project-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-bar">
+        <div class="modal-bar-left">
+          <div class="chrome-dots" aria-hidden="true">
+            <span class="chrome-dot red"></span>
+            <span class="chrome-dot yellow"></span>
+            <span class="chrome-dot green"></span>
+          </div>
+          <span id="modal-cmd" class="modal-cmd">cat ./projects/project.md</span>
+        </div>
+        <button type="button" id="modal-close" class="modal-close" aria-label="Close project details">ESC ×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-head">
+          <div class="card-meta-row">
+            <span id="modal-category" class="cat-badge"></span>
+            <span id="modal-status" class="status-badge"></span>
+          </div>
+          <h2 id="modal-title" class="modal-title"></h2>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-label">What it is</h3>
+          <p id="modal-what" class="modal-text"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-label">Why I built it</h3>
+          <p id="modal-why" class="modal-text"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-label">What it does</h3>
+          <ul id="modal-does" class="modal-list"></ul>
+        </div>
+
+        <div class="modal-meta-grid">
+          <div class="modal-section">
+            <h3 class="modal-label">Stack</h3>
+            <div id="modal-stack" class="card-stack"></div>
+          </div>
+          <div class="modal-section">
+            <h3 class="modal-label">Status</h3>
+            <p id="modal-status-text" class="modal-text"></p>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-label">Links</h3>
+          <div id="modal-links" class="modal-links"></div>
+        </div>
+      </div>
     </div>
   </div>
-</nav>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="container">
-    <div class="hero-eyebrow">IT Projects Portfolio</div>
-    <div class="hero-name">Aayush Acharya</div>
-    <div class="hero-role">
-      AV &amp; Technical Support Analyst
-      <span class="sep">·</span>
-      Level 1/2 IT Support
-      <span class="sep">·</span>
-      Sydney, NSW
-    </div>
-    <div class="hero-links">
-      <a class="hero-link" href="https://aayush.com.au" target="_blank" rel="noopener">🌐 aayush.com.au</a>
-      <a class="hero-link" href="https://acws.com.au" target="_blank" rel="noopener">☁️ acws.com.au</a>
-      <a class="hero-link" href="https://www.linkedin.com/in/aayushacharya/" target="_blank" rel="noopener">👤 LinkedIn</a>
-      <a class="hero-link" href="https://github.com/hi-its-aayush" target="_blank" rel="noopener">📄 GitHub</a>
-      <a class="hero-link" href="tel:0434201889">📞 0434 201 889</a>
-      <a class="hero-link" href="mailto:aayush.acharya@outlook.com.au">✉ aayush.acharya@outlook.com.au</a>
-    </div>
-    <div class="stats">
-      <div class="stat">
-        <span class="stat-num">6</span>
-        <div class="stat-label">Projects</div>
-      </div>
-      <div class="stat">
-        <span class="stat-num">12+</span>
-        <div class="stat-label">Technologies</div>
-      </div>
-      <div class="stat">
-        <span class="stat-num">2+</span>
-        <div class="stat-label">Years Experience</div>
-      </div>
-      <div class="stat">
-        <span class="stat-num">153</span>
-        <div class="stat-label">KB Articles Live</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MAIN -->
-<div class="main">
-  <div class="container">
-
-    <!-- Recruiter note -->
-    <div class="recruiter-note">
-      <strong>⚠ For Recruiters</strong> &nbsp;—&nbsp;
-      Each project page includes a plain-English summary of what was built and why it matters, followed by the technical detail. The DNS/Portfolio project is fully live and verifiable right now.
-    </div>
-
-    <!-- KB highlight -->
-    <div class="kb-highlight">
-      <div>
-        <div class="kb-eyebrow">● Live Tool</div>
-        <div class="kb-title">IT Knowledge Base — 153 Articles</div>
-        <div class="kb-desc">A searchable L1/L2 troubleshooting wiki built in vanilla HTML/JS. Covers Accounts, Exchange, Teams, Windows, Intune/MDM, Security IR, and more.</div>
-      </div>
-      <div class="kb-actions">
-        <span class="kb-pill">● Live at kb.aayush.com.au</span>
-        <a class="view-btn" href="https://kb.aayush.com.au" target="_blank" rel="noopener">Open Knowledge Base</a>
-      </div>
-    </div>
-
-    <!-- Projects -->
-    <div id="projects" class="section-label">Technical Projects &amp; Home Lab</div>
-
-    <div class="projects-grid">
-
-      <a href="m365-tenant.html" class="project-card">
-        <div class="project-icon">☁️</div>
-        <div class="project-num">Project 01</div>
-        <div class="project-title">Enterprise M365 E5 Tenant &amp; Zero Trust Infrastructure</div>
-        <div class="project-desc">Built a production-grade Microsoft 365 E5 environment with Entra ID, Intune MDM, Zero Trust Conditional Access, and phishing-resistant MFA — simulating a full enterprise identity and endpoint management stack.</div>
-        <div class="project-tags">
-          <span class="tag tag-accent">Entra ID</span>
-          <span class="tag tag-accent">Intune</span>
-          <span class="tag tag-accent">Autopilot</span>
-          <span class="tag">Zero Trust</span>
-          <span class="tag">Conditional Access</span>
+  <!-- Contact & Entity Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="shell-container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">Aayush Acharya</div>
+          <p>Sydney, NSW · Founder of Aayush Creative Web Studio (ACWS) and Aayush IT Services.</p>
         </div>
-        <div class="project-cta">View Project →</div>
-      </a>
-
-      <a href="vlan-design.html" class="project-card">
-        <div class="project-icon">🌐</div>
-        <div class="project-num">Project 02</div>
-        <div class="project-title">Multi-VLAN Network Design</div>
-        <div class="project-desc">Designed and validated a multi-VLAN enterprise network topology in Cisco Packet Tracer — covering inter-VLAN routing, 802.1Q trunking, Layer 3 switching, and per-VLAN DHCP across segmented traffic zones.</div>
-        <div class="project-tags">
-          <span class="tag tag-green">Cisco</span>
-          <span class="tag tag-green">VLANs</span>
-          <span class="tag tag-green">L3 Switching</span>
-          <span class="tag tag-green">802.1Q</span>
+        <div>
+          <div class="footer-heading">Direct Contact</div>
+          <ul class="footer-list">
+            <li><a href="tel:0448113330">0448 113 330</a></li>
+            <li><a href="mailto:aayush.acharya@outlook.com.au">aayush.acharya@outlook.com.au</a></li>
+            <li><a href="mailto:aayush@acws.com.au">aayush@acws.com.au</a></li>
+            <li>Sydney, NSW</li>
+          </ul>
         </div>
-        <div class="project-cta">View Project →</div>
-      </a>
-
-      <a href="virtual-ad-vpn.html" class="project-card">
-        <div class="project-icon">🔐</div>
-        <div class="project-num">Project 03</div>
-        <div class="project-title">Virtual Active Directory &amp; Site-to-Site VPN on Azure</div>
-        <div class="project-desc">Deployed a virtual Active Directory environment on Azure using Windows Server 2022 VMs, configured domain controllers, OUs, and GPOs, then built a site-to-site VPN integrated with Microsoft Entra ID.</div>
-        <div class="project-tags">
-          <span class="tag tag-accent">Azure</span>
-          <span class="tag tag-accent">Active Directory</span>
-          <span class="tag tag-purple">Windows Server</span>
-          <span class="tag tag-purple">GPO</span>
-          <span class="tag">VPN</span>
+        <div>
+          <div class="footer-heading">Ecosystem</div>
+          <ul class="footer-list">
+            <li><a href="https://aayush.com.au" rel="me noopener">aayush.com.au</a></li>
+            <li><a href="https://acws.com.au" target="_blank" rel="me noopener">Aayush Creative Web Studio (ACWS)</a></li>
+            <li><a href="https://it.acws.com.au" target="_blank" rel="me noopener">Aayush IT Services</a></li>
+            <li><a href="https://kb.aayush.com.au" target="_blank" rel="me noopener">IT Troubleshooting KB</a></li>
+            <li><a href="https://uni.aayush.com.au" target="_blank" rel="me noopener">BCA Study Portal</a></li>
+          </ul>
         </div>
-        <div class="project-cta">View Project →</div>
-      </a>
-
-      <a href="dns-portfolio.html" class="project-card">
-        <div class="project-icon">🌍</div>
-        <div class="project-num">Project 04</div>
-        <div class="project-title">Multi-Domain DNS Infrastructure</div>
-        <div class="project-desc">Deployed DNS across live production domains with A records, MX, SPF/DKIM, CNAMEs, and HTTPS — including subdomain routing for six independently hosted services under <code>aayush.com.au</code> and <code>acws.com.au</code>.</div>
-        <div class="project-tags">
-          <span class="tag tag-amber">DNS</span>
-          <span class="tag tag-amber">GoDaddy</span>
-          <span class="tag tag-amber">MX / SPF / DKIM</span>
-          <span class="tag tag-green">Live &amp; Verifiable</span>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Aayush Acharya · Sydney, NSW</span>
+        <div class="footer-entity-links">
+          <a href="https://aayush.com.au" rel="me noopener">Hub</a>
+          <a href="https://acws.com.au" target="_blank" rel="me noopener">ACWS</a>
+          <a href="https://it.acws.com.au" target="_blank" rel="me noopener">Aayush IT</a>
+          <a href="https://github.com/hi-its-aayush" target="_blank" rel="me noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/aayushacharya/" target="_blank" rel="me noopener">LinkedIn</a>
         </div>
-        <div class="project-cta">View Project →</div>
-      </a>
-
-      <a href="https://acws.com.au" target="_blank" rel="noopener" class="project-card">
-        <div class="project-icon">⚡</div>
-        <div class="project-num">Project 05</div>
-        <div class="project-title">Aayush Cloud and Web Services (acws.com.au)</div>
-        <div class="project-desc">Founded and built a commercial web &amp; cloud services platform for Sydney local businesses — featuring Microsoft 365 Exchange mailboxes, Google Apps Script + Resend API lead routing, Microsoft Bookings, GA4/Ads tracking, and SEO/GEO schema.</div>
-        <div class="project-tags">
-          <span class="tag tag-green">acws.com.au</span>
-          <span class="tag tag-accent">Microsoft 365</span>
-          <span class="tag tag-accent">Resend API</span>
-          <span class="tag">Apps Script</span>
-          <span class="tag">SEO / GEO</span>
-        </div>
-        <div class="project-cta">Visit Live Site ↗</div>
-      </a>
-
-      <a href="https://it.acws.com.au" target="_blank" rel="noopener" class="project-card">
-        <div class="project-icon">🖥️</div>
-        <div class="project-num">Project 06</div>
-        <div class="project-title">Aayush IT Services &amp; Hospitality Stock Portal</div>
-        <div class="project-desc">Built a multi-page Microsoft 365, Azure &amp; cybersecurity services site (<code>it.acws.com.au</code>) alongside a live daily-use hospitality inventory and supplier ordering web app (<code>pwcstock.aayush.com.au</code>).</div>
-        <div class="project-tags">
-          <span class="tag tag-accent">it.acws.com.au</span>
-          <span class="tag tag-purple">Web Apps</span>
-          <span class="tag tag-green">Live Production</span>
-        </div>
-        <div class="project-cta">Open Aayush IT Services ↗</div>
-      </a>
-
-    </div>
-
-    <!-- Skills -->
-    <div id="skills" class="skills-section">
-      <div class="section-label">Skills Demonstrated Across All Projects</div>
-      <div class="skills-grid">
-        <div class="skill-item">Microsoft Entra ID</div>
-        <div class="skill-item">Microsoft Intune</div>
-        <div class="skill-item">Windows Autopilot</div>
-        <div class="skill-item">Conditional Access</div>
-        <div class="skill-item">Zero Trust</div>
-        <div class="skill-item">Active Directory</div>
-        <div class="skill-item">Windows Server 2022</div>
-        <div class="skill-item">Group Policy (GPO)</div>
-        <div class="skill-item">Microsoft Azure</div>
-        <div class="skill-item">Azure VPN Gateway</div>
-        <div class="skill-item">VLAN Design</div>
-        <div class="skill-item">Inter-VLAN Routing</div>
-        <div class="skill-item">Cisco Packet Tracer</div>
-        <div class="skill-item">802.1Q Trunking</div>
-        <div class="skill-item">Microsoft 365 Admin</div>
-        <div class="skill-item">Exchange Online</div>
-        <div class="skill-item">DNS / MX / SPF / DKIM</div>
-        <div class="skill-item">GoDaddy</div>
-        <div class="skill-item">GitHub Pages</div>
-        <div class="skill-item">HTTPS / SSL</div>
-        <div class="skill-item">Hybrid Cloud</div>
-        <div class="skill-item">PowerShell</div>
-        <div class="skill-item">Google Apps Script</div>
-        <div class="skill-item">Resend API</div>
-        <div class="skill-item">GA4 &amp; SEO / GEO</div>
-        <div class="skill-item">Incident Response</div>
       </div>
     </div>
+  </footer>
 
-  </div>
-</div>
-
-<footer style="border-top:1px solid var(--border,rgba(255,255,255,0.1));padding:24px 20px;text-align:center;font-family:var(--mono,monospace);font-size:12px;color:var(--text3,#8b949e);">
-  <span>© 2026 Aayush Acharya · Sydney, NSW</span>
-  <span style="margin:0 10px;">·</span>
-  <a href="https://aayush.com.au" rel="me noopener" style="color:inherit;">aayush.com.au</a>
-  <span style="margin:0 10px;">·</span>
-  <a href="https://acws.com.au" target="_blank" rel="me noopener" style="color:inherit;">Aayush Creative Web Studio (ACWS)</a>
-  <span style="margin:0 10px;">·</span>
-  <a href="https://it.acws.com.au" target="_blank" rel="me noopener" style="color:inherit;">Aayush IT Services</a>
-</footer>
-
-<script defer src="js/os-shell.js"></script>
+  <script defer src="js/os-shell.js"></script>
+  <script defer src="js/projects.js"></script>
 </body>
 </html>
